@@ -1,3 +1,25 @@
 #include <stdio.h>
-void g(int *p,int *q){int t=*p,r=0;while(t>0){r=(r<<1)|(t&1);t>>=1;}*q=r;}
-int main(void){int n,m;scanf("%d",&n);if(n<=0){printf("NG");return 0;}g(&n,&m);printf("%d,%d",n,m);return 0;}
+
+void calc(int *pti,int *pto)
+{
+    int tmp=*pti,res=0;
+    while(tmp>0)
+    {
+        res=(res<<1)|(tmp&1);
+        tmp>>=1; //数字を二進数にして逆順にする。
+    }
+        *pto=res;
+}
+
+int main(void)
+{int num,ans;
+    scanf("%d",&num);
+    if(num<=0)
+    {
+        printf("NG");
+        return 0;
+    }
+    calc(&num,&ans); //変数を関数calcに送る。
+    printf("%d,%d",num,ans);
+    return 0;
+}
